@@ -1,0 +1,273 @@
+/* --- GLOBAL STYLES & RESET (DARK THEME) --- */
+:root {
+    --primary-text: #f0f0f0; 
+    --secondary-text: #a0a0a0;
+    --accent-color: #bb86fc; 
+    --background-color: #121212; 
+    --card-background: #1e1e1e; 
+    --nav-background: #1a1a1a; 
+    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.4); 
+    --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.6); 
+    --border-radius: 8px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth; 
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    color: var(--primary-text);
+    background-color: var(--background-color);
+    min-height: 100vh;
+    padding-top: 60px; 
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+a {
+    color: var(--accent-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--primary-text);
+}
+
+/* ------------------------------------------- */
+/* --- NAVIGATION BAR STYLES --- */
+/* ------------------------------------------- */
+#navbar {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--nav-background);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    z-index: 1000; 
+}
+
+.nav-container {
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    padding: 10px 20px;
+}
+
+.nav-links a {
+    margin: 0 25px; 
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1em;
+    font-weight: 500;
+    color: var(--primary-text); 
+    padding: 5px 0;
+    position: relative;
+    letter-spacing: 0.5px;
+}
+
+.nav-links a:hover {
+    color: var(--accent-color);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-color);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+
+/* --- SECTIONS & HEADINGS --- */
+.section {
+    padding: 30px 0;
+}
+
+.section h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2em;
+    font-weight: 700;
+    color: var(--primary-text);
+    margin-bottom: 30px;
+    padding-bottom: 5px;
+    border-bottom: 3px solid var(--accent-color);
+    display: inline-block;
+}
+
+/* --- CARD STYLE (Floating Container) --- */
+.card {
+    padding: 25px;
+    margin-bottom: 25px;
+    background-color: var(--card-background);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-light);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    border: 1px solid #333;
+}
+
+/* Hover effect for project/skill cards (NOT contact) */
+.card:hover {
+    transform: translateY(-4px); 
+    box-shadow: var(--shadow-hover);
+}
+
+/* ------------------------------------------- */
+/* --- CONTACT SECTION (ICON HOVER ENABLED, CONTAINER STATIC) --- */
+/* ------------------------------------------- */
+.footer-contact {
+    padding: 20px 0;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.contact-card.icons-only {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    padding: 30px 25px;
+    margin-bottom: 0;
+    /* Reset hover effects inherited from .card */
+    transform: none; 
+    box-shadow: var(--shadow-light); 
+    transition: none; 
+}
+
+/* Ensure the static contact card container does NOT lift on hover */
+.contact-card.icons-only:hover {
+    transform: none;
+    box-shadow: var(--shadow-light);
+}
+
+.contact-icon-link {
+    font-size: 2.5em; 
+    color: var(--secondary-text); 
+    transition: color 0.3s ease, transform 0.3s ease; /* Enabled transition */
+}
+
+/* Hover effect ENABLED for the individual icons */
+.contact-icon-link:hover {
+    color: var(--accent-color); /* Highlight color on hover */
+    transform: scale(1.1); /* Pop-out effect on hover */
+    text-decoration: none; 
+}
+
+
+/* --- SKILL CATEGORY STYLES --- */
+.skills-category-grid {
+    display: flex; 
+    flex-wrap: nowrap; 
+    overflow-x: auto; 
+    padding: 20px 5px; 
+    gap: 30px; 
+    -webkit-overflow-scrolling: touch; 
+    scrollbar-width: none;
+}
+
+.skills-category-grid::-webkit-scrollbar {
+    display: none;
+}
+
+.skill-column {
+    flex-shrink: 0; 
+    min-width: 180px; 
+    padding: 0 10px;
+}
+
+.skill-column h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.1em;
+    font-weight: 600;
+    color: var(--accent-color); 
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #3a3a3a;
+}
+
+.skill-column ul {
+    list-style: none;
+    padding: 0;
+}
+
+.skill-column li {
+    font-size: 0.95em;
+    padding: 3px 0;
+    color: var(--primary-text);
+    transition: color 0.2s; 
+}
+
+.skill-column li:hover {
+    color: var(--accent-color);
+}
+
+
+/* --- EXPERIENCE & PROJECTS --- */
+.experience-item h3, .project-item h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5em;
+    color: var(--primary-text);
+    margin-bottom: 10px;
+}
+
+.experience-item .company {
+    font-weight: 500;
+    color: var(--secondary-text);
+    margin-bottom: 15px;
+    display: block;
+    font-size: 1em;
+}
+
+.project-item p {
+    margin-bottom: 20px;
+}
+
+.project-item .links a {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: var(--accent-color);
+    color: var(--card-background);
+    border-radius: 5px;
+    font-weight: 500;
+    font-size: 0.9em;
+    margin-right: 15px;
+    transition: background-color 0.3s ease;
+}
+
+.project-item .links a:hover {
+    background-color: #a040ff; 
+    text-decoration: none;
+}
+
+/* --- RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: row; 
+        justify-content: center;
+        padding: 10px 0;
+    }
+    .nav-links a {
+        margin: 0 8px;
+    }
+    header {
+        padding-top: 80px; 
+    }
+    .contact-card.icons-only {
+        gap: 30px;
+    }
+}
